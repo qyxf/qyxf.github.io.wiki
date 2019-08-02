@@ -1,0 +1,3 @@
+- [钱院学辅信息站](https://qyxf.github.io)
+- [钱院学辅·书库](https://qyxf.github.io/BookHub)
+- [钱学森书院](https://bjb.xjtu.edu.cn)
