@@ -1,1 +1,1 @@
-Welcome to the qyxf.github.io wiki!
+> :sparkles: 欢迎各位读者、用户对这份wiki的内容提出建议，或在有权限的前提下参与编辑！
