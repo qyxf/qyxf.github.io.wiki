@@ -7,6 +7,7 @@
 - [:scroll: 技术文档：GitHub Pages, Jekyll与文稿的处理](技术文档：GitHub-Pages,-Jekyll与文稿的处理)
 - [:scroll: 技术文档：Javascript与前端插件](技术文档：Javascript与前端插件)
 - [:scroll: 技术文档：TeX与LaTeX](技术文档：TeX与LaTeX)
+- [:scroll: 技术文档：中文书写格式规范](技术文档：中文书写规范)
 
 **技术文档**涉及钱院学辅所应用到的各方面所谓**技术**，包括网站运维、文档排版等多个方面。其面向的读者包括：
 
