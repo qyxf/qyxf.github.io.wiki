@@ -1,7 +1,11 @@
 > :sparkles: 欢迎各位读者、用户对这份wiki的内容提出建议，或在有权限的前提下参与编辑！
 
 ## 技术文档
-- [技术文档：Git与GitHub使用](/技术文档：Git与GitHub使用)
+- [技术文档：Git与GitHub使用](../技术文档：Git与GitHub使用)
+- [技术文档：Git与GitHub使用](../技术文档：Git与GitHub使用)
+- [技术文档：Git与GitHub使用](../技术文档：Git与GitHub使用)
+- [技术文档：Git与GitHub使用](../技术文档：Git与GitHub使用)
+- [技术文档：Git与GitHub使用](../技术文档：Git与GitHub使用)
 
 **技术文档**涉及钱院学辅所应用到的各方面所谓**技术**，包括网站运维、文档排版等多个方面。其面向的读者包括：
 
