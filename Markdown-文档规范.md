@@ -1,4 +1,4 @@
-> :warning: 本文档仍在编辑之中。![](https://img.shields.io/badge/完成度-10%25-red)
+> :warning: 本文档仍在编辑之中。![](https://img.shields.io/badge/完成度-30%25-orange)
 >
 > 在阅读本文档前，您需要先阅读 :scroll: [网页布局与覆盖](网页布局与覆盖)。
 
@@ -33,7 +33,7 @@ Markdown 在创立之初并没有制定语法标准，这导致 Markdown「方�
 
 - `markdown.pl`：最早的 Markdown 版本，从文件名可以看出其用 Perl 语言写成。最初，它被作为事实上的 Markdown 标准；但由于这份代码中错漏不少，又停止了更新，因此已经失去其价值。
 - CommonMark：一个「无歧义」（unambiguous）的 Markdown 语法规范，你可以将其比喻为 Markdown 世界中的「普通话」。许多的 Markdown「方言」都是基于 CommonMark 所做的拓展。
-- GitHub Flavored Markdown（GFM）：GitHub 上采用的 Markdown 语法规范，与 CommonMark 相容，并根据 GitHub 的需要增添了诸多新特性。由于 GitHub 的影响力日渐增大，GFM 已经成为许多人学习的第一种（及唯一一种）Markdown「方言」。
+- GitHub Flavored Markdown（GFM）：GitHub 上采用的 Markdown 语法规范，根植于 CommonMark，并根据 GitHub 的需要增添了一些新特性。由于 GitHub 的影响力日渐增大，GFM 已经成为许多人学习的第一种（及唯一一种）Markdown「方言」。
 - Kramdown：一种在 Markdown 基础上大幅拓展的 Markdown 语法（它自称为 Markdown 的「超集」），Jekyll 使用的 Markdown 渲染引擎就是 Kramdown。
 
 因此，如果有人问你「GFM 与 Markdown 的区别」，你应该直觉地意识到这是一个「伪问题」，就像「汉语与粤语的区别」一样。（当然，在一些编辑器中，往往用「Markdown」这个名词指代某种基本或通行的 Markdown 语法，如 CommonMark，这就是另一回事情了。）
@@ -52,12 +52,11 @@ Markdown 在创立之初并没有制定语法标准，这导致 Markdown「方�
 
 拓展特性|说明
 ---|---
-表格|这里用的就是列表。（大家都以为，表格是 Markdown 的「标准特性」。）
-任务列表|与一般的项目列表类似，只不过附加了
+表格|这里用的就是表格。（大家都以为，表格是 Markdown 的「标准特性」。）
+任务列表|与一般的项目列表类似，不过将 `-` 改为 `- [ ]` 或 `- [x]`，以实现类似于复选框（Combox）的表单项。
 删除线|使用一对 `~~` 来标记出~~需要划掉的文本~~。
-
-
-
+自动链接|将诸如 `www.github.com` 的文本自动转换为链接。
+禁用部分 HTML 标签|GFM 不会处理诸如 `<title>`、`<script>` 等不应出现在正文中的标签。
 
 ## 头信息
 ## 排版规范
