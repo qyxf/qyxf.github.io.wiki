@@ -128,7 +128,7 @@ category: article
 >
 > - 对于连字符 `-`，应采用 `--` 替代；对于下划线 `_`，应采用 `__` 替代。
 > - 空格用下划线替代。
-> - 其他可能存在问题的特殊字符，用 [ASCII 编码方式](www.w3school.com.cn/html/html_urlencode.asp)（如 `%` 写为 `%25`）替代。
+> - 其他可能存在问题的特殊字符，用 [ASCII 编码方式](https://www.w3school.com.cn/html/html_urlencode.asp)（如 `%` 写为 `%25`）替代。
 
 shields.io 不仅支持静态文本的转换，也支持动态提取数据再转换为标牌。例如，它可以提取某个 GitHub 仓库的 Stars 数，并生成像 ![stars](https://img.shields.io/github/stars/qyxf/qyxf.github.io) 这样的标牌。
 
