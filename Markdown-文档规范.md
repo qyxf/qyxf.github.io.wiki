@@ -189,7 +189,7 @@ shields.io 所提供的功能已经足够便捷，但我们还希望得到更多
 [![能动少C71尤佳睿](person)](@xjtu-blacksmith)
 ```
 
-其中，链接部分使用 GitHub 站内的 `@` 引用实现，指向该同学的 GitHub 主页。以上标牌将生成形如 [![](https://img.shields.io/badge/能动少C71-尤佳睿-grey?style=plastic&labelColor=red)](https://github.com/xjtu-blacksmith) 的带链接标牌，附有 GitHub 图标。
+其中，链接部分使用 GitHub 站内的 `@` 引用实现，指向该同学的 GitHub 主页。以上标牌将生成形如 [![](https://img.shields.io/badge/能动少C71-尤佳睿-grey?style=plastic&labelColor=red&logo=GitHub)](https://github.com/xjtu-blacksmith) 的带链接标牌，附有 GitHub 图标。
 
 ### shieldsManu 的实现
 
