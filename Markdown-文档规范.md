@@ -6,8 +6,9 @@
 
 - 什么是 Markdown「方言」，GitHub 所采用的 GFM 与通常所言的 Markdown 有什么区别；
 - 头信息是什么，如何在 Markdown 文档中填写头信息；
-- 以什么方式撰写 Markdown 文档足称「规范」；
-- 如何在 Markdown 文档中使用标牌，甚至用标牌来显示钱院同学的信息。
+- 如何在 Markdown 文档中使用标牌，甚至用标牌来显示钱院同学的信息；
+- **在钱院学辅**以什么方式撰写 Markdown 文档足称「规范」。
+
 
 ## 关于 GFM
 ### Markdown 的「哲学」
@@ -100,6 +101,96 @@ category: article
 > - `date` 字段读取的是日期数据。除非你了解 YAML 中的日期类型，否则应严格按照这里的示例格式填写日期。
 > - 在 `author` 与 `editor` 字段中，只要采用了 Markdown 格式所需的特殊字符（如`()`、`!`），就应将整个字符串用引号括起来。
 
+## 标牌生成
+[shields.io](https://shields.io/) 是一个提供「标牌」（badge）服务的网站，已经广泛地应用于 GitHub 上各开源项目之中。以下这些都是由 shields.io 所生成的标牌：
+
+- ![static](https://img.shields.io/badge/progress-100%25-brightgreen)
+- ![stars](https://img.shields.io/github/stars/qyxf/qyxf.github.io?style=social)
+- ![release](https://img.shields.io/github/release/qyxf/BookHub?style=for-the-badge)
+- ![person](https://img.shields.io/badge/电机31-江学长-grey?style=plastic&labelColor=yellow&logo=Sina-Weibo)
+
+你不需要用任何特殊的工具，即可借助 shields.io 生成美观的标牌。
+
+### 基本用法
+最简单的「静态」标牌，可以通过以下的图片链接访问获得：
+
+```markdown
+![](https://img.shields.io/badge/<LABEL>-<MESSAGE>-<COLOR>)
+```
+
+- `<LABEL>` 中填写标牌左半侧的内容，一般是辅助说明、次要信息、前缀等。
+- `<MESSAGE>` 中填写标牌右半侧的内容，一般是主要信息。
+- `<COLOR>` 中填写如 `red` 或 `#000000` 这样的色彩代码，这个颜色最终会反映在 `<MESSAGE>` 上。
+
+例如，在以上的路径中，填写 `成立时间-1896-blue`，就将得到 ![](https://img.shields.io/badge/成立时间-1896-blue)。
+
+> :warning: 不要在以上的三个标签中出现如 `-`、`_` 或 `%` 等特殊字符。
+>
+> - 对于连字符 `-`，应采用 `--` 替代；对于下划线 `_`，应采用 `__` 替代。
+> - 空格用下划线替代。
+> - 其他可能存在问题的特殊字符，用 [ASCII 编码方式](www.w3school.com.cn/html/html_urlencode.asp)（如 `%` 写为 `%25`）替代。
+
+shields.io 不仅支持静态文本的转换，也支持动态提取数据再转换为标牌。例如，它可以提取某个 GitHub 仓库的 Stars 数，并生成像 ![stars](https://img.shields.io/github/stars/qyxf/qyxf.github.io) 这样的标牌。
+
+> :book: 你可以直接访问 [shields.io](https://shields.io) 网站，生成静态、动态标牌的链接，或修改标牌的色彩、样式。
+
+### 并不足够：shieldsManu
+shields.io 所提供的功能已经足够便捷，但我们还希望得到更多。例如：
+
+- 每次生成标牌时，需要完整的填写 `https://img.shields.io/badge/` 这一大串前置路径，我们希望在 Markdown 文档中更简洁地调用标牌；
+- shields.io 所提供的标牌并不为正文设计（一般用在文档顶部），我们却希望用它来装点正文，故应将标牌调整到文本的基线位置；
+- 作为钱院的辅导组织，我们希望以一种方便的方式将文档中的同学姓名转换为标牌，并根据专业分配不同的颜色。
+
+为此，我们定制了一款名为 `shieldsManu.js` 的 jQuery 脚本，用来处理这些关于标牌的需求。在 Markdown 文档中，你可以用以下三种方式调用该脚本。
+
+### sheildsManu 生成静态标牌
+对于 `<LABEL>-<MESSAGE>-<COLOR>` 形式的静态标牌，可用
+
+```markdown
+![<LABEL>-<MESSAGE>-<COLOR>](shield)
+```
+
+的简化写法直接生成。例如，`![成立时间-1896-blue](shield)` 就能直接生成 ![](https://img.shields.io/badge/成立时间-1896-blue)。
+
+> :warning: 填写在链接的 `shield` （不是 `shields`）是识别的依据，不能省略或拼错。
+
+### shieldsManu 转化同学信息
+可采用如
+
+```markdown
+![钱81张三](person)
+```
+
+这样的简化写法，将同学信息转化为标牌：![钱81张三](https://img.shields.io/badge/钱81-张三-grey?style=plastic&labelColor=yellow&logo=GitHub)。
+
+> :warning: 填写在链接的 `person` 是识别的依据，不能省略或拼错。
+
+标牌的颜色由专业决定，目前支持所有的钱院专业：
+
+专业班级|识别关键词|颜色|示例
+---|---|---|---
+钱学森班|钱|`yellow`|![](https://img.shields.io/badge/钱81-张三-grey?style=plastic&labelColor=yellow)
+少年班|少|`red`|![](https://img.shields.io/badge/电气少81-张三-grey?style=plastic&labelColor=red)
+越杰班|越杰|`brightgreen`|![](https://img.shields.io/badge/越杰81-张三-grey?style=plastic&labelColor=brightgreen)
+数学试验班|数试、数__试|`lightblue`|![](https://img.shields.io/badge/数试81-张三-grey?style=plastic&labelColor=lightblue)
+物理试验班|物试、物__试|`blue`|![](https://img.shields.io/badge/物试81-张三-grey?style=plastic&labelColor=blue)
+化生实验班|化生、化__生|`blueviolet`|![](https://img.shields.io/badge/化生81-张三-grey?style=plastic&labelColor=blueviolet)
+计算机实验班|计试、计__试|`orange`|![](https://img.shields.io/badge/计试81-张三-grey?style=plastic&labelColor=orange)
+人工智能实验班|人试、人__试|`silver`|![](https://img.shields.io/badge/人试81-张三-grey?style=plastic&labelColor=silver)
+侯宗濂医学试验班|宗濂|`violet`|![](https://img.shields.io/badge/宗濂81-张三-grey?style=plastic&labelColor=violet)
+非钱院班级|/|`grey`|![](https://img.shields.io/badge/电气813-张三-grey?style=plastic&labelColor=grey)
+
+### shieldsManu 转换同学信息并附加站内链接
+对于在 GitHub 上有个人主页的同学，可以将上面的图片写法进一步嵌套在一个链接中：
+
+```markdown
+[![能动少C71尤佳睿](person)](@xjtu-blacksmith)
+```
+
+其中，链接部分使用 GitHub 站内的 `@` 引用实现，指向该同学的 GitHub 主页。以上标牌将生成形如 [![](https://img.shields.io/badge/能动少C71-尤佳睿-grey?style=plastic&labelColor=red)](https://github.com/xjtu-blacksmith) 的带链接标牌，附有 GitHub 图标。
+
+### shieldsManu 的实现
+
 ## 排版规范
 
 「排版」是一项十分讲究的工作，但常常被大家所忽视。诸如 Microsoft Word、在线富文本编辑器等「傻瓜」式处理程序的出现，虽然降低了人们处理文档的门槛，却也因其功能的冗余和「实现粗暴」而进一步加剧了人们的审美缺失（乃至扭曲）。过去，人们认为这仅仅是「白菜青菜，各有所爱」；现在，已经有越来越多的人遭受糟糕排版的困扰，影响到学习、记录、交流的效率与效果。
@@ -160,93 +251,3 @@ category: article
 
 > :book: 如果你对以上所说的原则缺乏直观感知，可参考这篇博文所给出的实例：[中文文案排版指北](https://mazhuang.org/wiki/chinese-copywriting-guidelines/)。因其所提出的原则与我们的不完全一致，故仅供参考。
 
-
-## 标牌生成
-[shields.io](https://shields.io/) 是一个提供「标牌」（badge）服务的网站，已经广泛地应用于 GitHub 上各开源项目之中。以下这些都是由 shields.io 所生成的标牌：
-
-- ![static](https://img.shields.io/badge/progress-100%25-brightgreen)
-- ![stars](https://img.shields.io/github/stars/qyxf/qyxf.github.io?style=social)
-- ![release](https://img.shields.io/github/release/qyxf/BookHub?style=for-the-badge)
-- ![person](https://img.shields.io/badge/电机31-江学长-grey?style=plastic&labelColor=yellow&logo=Sina-Weibo)
-
-你不需要用任何特殊的工具，即可借助 shields.io 生成美观的标牌。
-
-### 基本用法
-最简单的「静态」标牌，可以通过以下的图片链接访问获得：
-
-```markdown
-![](https://img.shields.io/badge/<LABEL>-<MESSAGE>-<COLOR>)
-```
-
-- `<LABEL>` 中填写标牌左半侧的内容，一般是辅助说明、次要信息、前缀等。
-- `<MESSAGE>` 中填写标牌右半侧的内容，一般是主要信息。
-- `<COLOR>` 中填写如 `red` 或 `#000000` 这样的色彩代码，这个颜色最终会反映在 `<MESSAGE>` 上。
-
-例如，在以上的路径中，填写 `成立时间-1896-blue`，就将得到 ![](https://img.shields.io/badge/成立时间-1896-blue)。
-
-> :warning: 不要在以上的三个标签中出现如 `-`、`_` 或 `%` 等特殊字符。
->
-> - 对于连字符 `-`，应采用 `--` 替代；对于下划线 `_`，应采用 `__` 替代。
-> - 空格用下划线替代。
-> - 其他可能存在问题的特殊字符，用 [ASCII 编码方式](www.w3school.com.cn/html/html_urlencode.asp)（如 `%` 写为 `%25`）替代。
-
-shields.io 不仅支持静态文本的转换，也支持动态提取数据再转换为标牌。例如，它可以提取某个 GitHub 仓库的 Stars 数，并生成像 ![stars](https://img.shields.io/github/stars/qyxf/qyxf.github.io) 这样的标牌。
-
-:book: 你可以直接访问 [shields.io](https://shields.io) 网站，生成静态、动态标牌的链接，或修改标牌的色彩、样式。
-
-### 并不足够：shieldsManu
-shields.io 所提供的功能已经足够便捷，但我们还希望得到更多。例如：
-
-- 每次生成标牌时，需要完整的填写 `https://img.shields.io/badge/` 这一大串前置路径，我们希望在 Markdown 文档中更简洁地调用标牌；
-- shields.io 所提供的标牌并不为正文设计（一般用在文档顶部），我们却希望用它来装点正文，故应将标牌调整到文本的基线位置；
-- 作为钱院的辅导组织，我们希望以一种方便的方式将文档中的同学姓名转换为标牌，并根据专业分配不同的颜色。
-
-为此，我们定制了一款名为 `shieldsManu.js` 的 jQuery 脚本，用来处理这些关于标牌的需求。在 Markdown 文档中，你可以用以下三种方式调用该脚本。
-
-### sheildsManu 生成静态标牌
-对于 `<LABEL>-<MESSAGE>-<COLOR>` 形式的静态标牌，可用
-
-```markdown
-![<LABEL>-<MESSAGE>-<COLOR>](shield)
-```
-
-的简化写法直接生成。例如，`![成立时间-1896-blue](shield)` 就能直接生成 ![](https://img.shields.io/badge/成立时间-1896-blue)。
-
-> :warning: 填写在链接的 `shield` （不是 `shields`）是识别的依据，不能省略或拼错。
-
-### shieldsManu 转化同学信息
-可采用如
-
-```markdown
-![钱81张三](person)
-```
-
-这样的简化写法，将同学信息转化为标牌：![钱81张三](https://img.shields.io/badge/钱81-张三-grey?style=plastic&labelColor=yellow&logo=GitHub)。
-
-> :warning: 填写在链接的 `person` 是识别的依据，不能省略或拼错。
-
-标牌的颜色由专业决定，目前支持所有的钱院专业：
-
-专业班级|识别关键词|颜色|示例
----|---|---|---
-钱学森班|钱|`yellow`|![](https://img.shields.io/badge/钱81-张三-grey?style=plastic&labelColor=yellow)
-少年班|少|`red`|![](https://img.shields.io/badge/电气少81-张三-grey?style=plastic&labelColor=red)
-越杰班|越杰|`brightgreen`|![](https://img.shields.io/badge/越杰81-张三-grey?style=plastic&labelColor=brightgreen)
-数学试验班|数试、数__试|`lightblue`|![](https://img.shields.io/badge/数试81-张三-grey?style=plastic&labelColor=lightblue)
-物理试验班|物试、物__试|`blue`|![](https://img.shields.io/badge/物试81-张三-grey?style=plastic&labelColor=blue)
-化生实验班|化生、化__生|`blueviolet`|![](https://img.shields.io/badge/化生81-张三-grey?style=plastic&labelColor=blueviolet)
-计算机实验班|计试、计__试|`orange`|![](https://img.shields.io/badge/计试81-张三-grey?style=plastic&labelColor=orange)
-人工智能实验班|人试、人__试|`silver`|![](https://img.shields.io/badge/人试81-张三-grey?style=plastic&labelColor=silver)
-侯宗濂医学试验班|宗濂|`violet`|![](https://img.shields.io/badge/宗濂81-张三-grey?style=plastic&labelColor=violet)
-非钱院班级|/|`grey`|![](https://img.shields.io/badge/电气813-张三-grey?style=plastic&labelColor=grey)
-
-### shieldsManu 转换同学信息并附加站内链接
-对于在 GitHub 上有个人主页的同学，可以将上面的图片写法进一步嵌套在一个链接中：
-
-```markdown
-[![能动少C71尤佳睿](person)](@xjtu-blacksmith)
-```
-
-其中，链接部分使用 GitHub 站内的 `@` 引用实现，指向该同学的 GitHub 主页。以上标牌将生成形如 [![](https://img.shields.io/badge/能动少C71-尤佳睿-grey?style=plastic&labelColor=red)](https://github.com/xjtu-blacksmith) 的带链接标牌，附有 GitHub 图标。
-
-### shieldsManu 的实现
