@@ -191,7 +191,7 @@ shields.io 所提供的功能已经足够便捷，但我们还希望得到更多
 
 其中，链接部分使用 GitHub 站内的 `@` 引用实现，指向该同学的 GitHub 主页。以上标牌将生成形如 [![](https://img.shields.io/badge/能动少C71-尤佳睿-grey?style=plastic&labelColor=red&logo=GitHub)](https://github.com/xjtu-blacksmith) 的带链接标牌，附有 GitHub 图标。
 
-### shieldsManu 的实现
+> :scroll: 关于 `shieldsManu.js` 的实现，请参考另一篇技术文档：[网页布局与覆盖](网页布局与覆盖#新建实例shieldsmanujs)。
 
 ## 排版规范
 
