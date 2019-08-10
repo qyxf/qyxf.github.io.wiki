@@ -6,7 +6,8 @@
 
 - 什么是 Markdown「方言」，GitHub 所采用的 GFM 与通常所言的 Markdown 有什么区别；
 - 头信息是什么，如何在 Markdown 文档中填写头信息；
-- 以什么方式撰写 Markdown 文档足称「规范」。
+- 以什么方式撰写 Markdown 文档足称「规范」；
+- 如何在 Markdown 文档中使用标牌，甚至用标牌来显示钱院同学的信息。
 
 ## 关于 GFM
 ### Markdown 的「哲学」
