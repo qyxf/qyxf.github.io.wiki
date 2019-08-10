@@ -1,4 +1,4 @@
-> :warning: 本文档仍在编辑之中。![](https://img.shields.io/badge/完成度-30%25-orange)
+> :warning: 本文档仍在编辑之中。![](https://img.shields.io/badge/完成度-95%25-brightgreen)
 >
 > 在阅读本文档前，您需要先阅读 :scroll: [网页布局与覆盖](网页布局与覆盖)。
 
@@ -194,7 +194,7 @@ shields.io 不仅支持静态文本的转换，也支持动态提取数据再转
 :book: 你可以直接访问 [shields.io](https://shields.io) 网站，生成静态、动态标牌的链接，或修改标牌的色彩、样式。
 
 ### 并不足够：shieldsManu
-shields.io 所提供的功能已经足够边界，但我们还希望得到更多。例如：
+shields.io 所提供的功能已经足够便捷，但我们还希望得到更多。例如：
 
 - 每次生成标牌时，需要完整的填写 `https://img.shields.io/badge/` 这一大串前置路径，我们希望在 Markdown 文档中更简洁地调用标牌；
 - shields.io 所提供的标牌并不为正文设计（一般用在文档顶部），我们却希望用它来装点正文，故应将标牌调整到文本的基线位置；
